@@ -1,0 +1,153 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klaim Hadiah Gratis!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        /* Overlay Jumpscare */
+        #jumpscare-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #jumpscare-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: black;
+        }
+
+        /* Efek Getar Ekstrem */
+        .shake {
+            animation: shake-animation 0.05s infinite;
+        }
+
+        @keyframes shake-animation {
+            0% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(15px, 15px) scale(1.2); }
+            50% { transform: translate(-15px, -15px) scale(1.1); }
+            75% { transform: translate(15px, -15px) scale(1.2); }
+            100% { transform: translate(-15px, 15px) scale(1); }
+        }
+
+        /* Tombol Animasi */
+        .btn-claim {
+            background: linear-gradient(45deg, #ef4444, #f59e0b);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+            cursor: pointer;
+        }
+
+        .btn-claim:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content" class="text-center p-8 max-w-md bg-slate-800 rounded-3xl border border-slate-700 shadow-2xl">
+        <div class="mb-6 text-6xl">🎁</div>
+        <h1 class="text-2xl font-bold mb-4 text-yellow-400">Selamat! Anda Terpilih</h1>
+        <p class="text-slate-300 mb-8 text-lg">Anda terpilih memenangkan hadiah spesial hari ini. Klik tombol di bawah untuk membukanya!</p>
+        
+        <button id="trigger-btn" class="btn-claim px-10 py-4 rounded-xl text-xl font-black uppercase tracking-wider text-white">
+            Ambil Hadiah
+        </button>
+        
+        <div class="mt-8 flex items-center justify-center space-x-2 text-slate-500 text-xs">
+            <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            <span>124 orang baru saja mengklaim hadiah mereka</span>
+        </div>
+    </div>
+
+    <!-- Overlay Jumpscare -->
+    <div id="jumpscare-overlay">
+        <img id="jumpscare-image" src="https://c.top4top.io/p_37583vy7n1.jpg" alt="Jumpscare">
+        <!-- Audio Kustom -->
+        <audio id="scream-audio" preload="auto" loop>
+            <source src="https://l.top4top.io/m_3758hrjsw1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        const btn = document.getElementById('trigger-btn');
+        const overlay = document.getElementById('jumpscare-overlay');
+        const image = document.getElementById('jumpscare-image');
+        const audio = document.getElementById('scream-audio');
+        let isScaring = false;
+
+        // Fungsi untuk menghentikan semua efek
+        function stopJumpscare() {
+            audio.pause();
+            audio.currentTime = 0;
+            overlay.style.display = 'none';
+            isScaring = false;
+        }
+
+        btn.addEventListener('click', () => {
+            isScaring = true;
+            
+            // Masuk ke mode fullscreen
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+
+            // Tampilkan jumpscare
+            overlay.style.display = 'flex';
+            
+            // Putar audio kustom
+            audio.volume = 1.0;
+            audio.play().catch(e => {
+                console.warn("Audio diblokir oleh kebijakan browser. Pastikan user berinteraksi dulu.");
+            });
+
+            // Tambahkan getaran
+            image.classList.add('shake');
+        });
+
+        // Deteksi jika user pindah tab atau keluar website (Visibility Change)
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopJumpscare();
+            }
+        });
+
+        // Deteksi jika kursor meninggalkan area window (opsional untuk menambah efek off)
+        document.addEventListener('mouseleave', () => {
+            if (isScaring) {
+                stopJumpscare();
+            }
+        });
+
+        // Matikan klik kanan
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
+
+```
